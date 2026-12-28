@@ -76,7 +76,7 @@ body {
 
 .dagroup-details {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 20px;
   margin: 24px 0;
   padding: 20px;
@@ -136,5 +136,59 @@ body {
 
   .dagroup-details {
     grid-template-columns: 1fr;
+  }
+}
+
+.dagroup-page-wide {
+  max-width: 1440px;
+}
+
+/* Wide module layout */
+
+.dagroup-page-wide {
+  max-width: 1440px;
+}
+
+/* Module toolbar */
+
+.dagroup-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dagroup-toolbar h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.dagroup-connection-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #f5fae8;
+  border: 1px solid #e9f3ca;
+  border-radius: 10px;
+  color: #526b1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .dagroup-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dagroup-toolbar h1 {
+    font-size: 22px;
+  }
+
+  .dagroup-connection-info {
+    width: 100%;
   }
 }

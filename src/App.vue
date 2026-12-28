@@ -5,10 +5,3 @@ import { RouterView } from 'vue-router'
 <template>
   <RouterView />
 </template>
-
-<style>
-body {
-  margin: 0;
-  background: white;
-}
-</style>
