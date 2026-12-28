@@ -1,9 +1,9 @@
 <script setup>
-import ConnectionSelector from './components/ConnectionSelector.vue'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <ConnectionSelector />
+  <RouterView />
 </template>
 
 <style>

@@ -22,7 +22,7 @@ app.get('/api/connections', (req, res) => {
       name: connection.name,
       server: connection.server,
       database: connection.database,
-      user: connection.user,
+      // user: connection.user,
     })),
   )
 })

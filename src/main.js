@@ -1,23 +1,14 @@
-// import { createApp } from 'vue'
-// import PrimeVue from 'primevue/config'
-// import Aura from '@primeuix/themes/aura'
-// import App from './App.vue'
-
-// const app = createApp(App)
-
-// app.use(PrimeVue, {
-//   theme: {
-//     preset: Aura,
-//   },
-// })
-
-// app.mount('#app')
-
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
 import { definePreset } from '@primeuix/themes'
+
+import router from './router'
 import App from './App.vue'
+
+import 'primeicons/primeicons.css'
 import './assets/dagroup.css'
 
 const DaGroup = definePreset(Aura, {
@@ -38,13 +29,19 @@ const DaGroup = definePreset(Aura, {
   },
 })
 
-createApp(App)
-  .use(PrimeVue, {
-    theme: {
-      preset: DaGroup,
-      options: {
-        darkModeSelector: false,
-      },
+const app = createApp(App)
+
+app.use(createPinia())
+
+app.use(router)
+
+app.use(PrimeVue, {
+  theme: {
+    preset: DaGroup,
+    options: {
+      darkModeSelector: false,
     },
-  })
-  .mount('#app')
+  },
+})
+
+app.mount('#app')

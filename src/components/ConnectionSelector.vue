@@ -5,6 +5,12 @@ import { onMounted, ref } from 'vue'
 import Select from 'primevue/select'
 import Button from 'primevue/button'
 
+import { useRouter } from 'vue-router'
+import { useConnectionStore } from '@/stores/connectionStore'
+
+const router = useRouter()
+const connectionStore = useConnectionStore()
+
 const connections = ref([])
 const selected = ref(null)
 const loadingList = ref(true)
@@ -28,10 +34,41 @@ onMounted(async () => {
   }
 })
 
+// function clearResult() {
+//   connected.value = false
+//   message.value = ''
+// }
+
 function clearResult() {
   connected.value = false
   message.value = ''
+  connectionStore.clearConnection()
 }
+
+// async function testConnection() {
+//   if (!selected.value) return
+
+//   testing.value = true
+//   connected.value = false
+//   message.value = 'Connecting…'
+
+//   try {
+//     const id = encodeURIComponent(selected.value.id)
+//     const response = await fetch(`/api/test?id=${id}`)
+//     const result = await response.json()
+
+//     if (!response.ok || !result.connected) {
+//       throw new Error(result.error || 'Could not connect.')
+//     }
+
+//     connected.value = true
+//     message.value = `Connected successfully to ${result.database}`
+//   } catch (error) {
+//     message.value = error.message
+//   } finally {
+//     testing.value = false
+//   }
+// }
 
 async function testConnection() {
   if (!selected.value) return
@@ -40,8 +77,11 @@ async function testConnection() {
   connected.value = false
   message.value = 'Connecting…'
 
+  connectionStore.clearConnection()
+
   try {
     const id = encodeURIComponent(selected.value.id)
+
     const response = await fetch(`/api/test?id=${id}`)
     const result = await response.json()
 
@@ -51,7 +91,16 @@ async function testConnection() {
 
     connected.value = true
     message.value = `Connected successfully to ${result.database}`
+
+    connectionStore.setConnection({
+      ...selected.value,
+      database: result.database || selected.value.database,
+    })
+
+    await router.push({ name: 'modules' })
   } catch (error) {
+    connected.value = false
+    connectionStore.clearConnection()
     message.value = error.message
   } finally {
     testing.value = false
@@ -111,8 +160,16 @@ async function testConnection() {
         </dl>
 
         <div class="dagroup-actions">
-          <Button
+          <!-- <Button
             :label="testing ? 'Connecting…' : 'Test connection'"
+            :loading="testing"
+            :disabled="!selected || testing"
+            @click="testConnection"
+          /> -->
+
+          <Button
+            :label="testing ? 'Connecting…' : 'Connect & Continue'"
+            icon="pi pi-database"
             :loading="testing"
             :disabled="!selected || testing"
             @click="testConnection"
